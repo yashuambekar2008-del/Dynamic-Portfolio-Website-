@@ -99,6 +99,98 @@ a{transition:color .2s ease}
 ::selection{background:#b8a6c9;color:#090a0d}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* POLISHED DARK EDITION */
+:root{
+  --paper:#08090c;--paper2:#101116;--ink:#f4f1f5;--muted:#aaa6b2;
+  --line:rgba(226,218,235,.14);--plum:#c6a9df;--white:#14151c;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(116,88,143,.13),transparent 34rem),
+    radial-gradient(ellipse at 88% 42%,rgba(77,83,112,.10),transparent 38rem),
+    #08090c;
+}
+.topbar{background:rgba(8,9,12,.82);backdrop-filter:blur(18px);border-bottom-color:rgba(226,218,235,.12)}
+.mark{font-size:27px;letter-spacing:-1.8px}
+.mark span,.footer-mark span{color:#c6a9df}
+.navlinks a{color:#d4cfda;transition:color .2s}
+.navlinks a:hover{color:#d9b9f2}
+.hero{padding-top:32px}
+.hero-frame{
+  min-height:690px;border-radius:3px;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(139,111,163,.22),transparent 33%),
+    linear-gradient(125deg,#15151d 0%,#101117 55%,#1b1721 100%);
+  box-shadow:0 28px 90px rgba(0,0,0,.22);
+}
+.hero h1{letter-spacing:-.105em;text-shadow:0 10px 50px rgba(0,0,0,.18)}
+.hero h1 em{color:#d2b7e8}
+.hero-intro{max-width:480px;color:#c4bfcb}
+.hero-photo{right:4.5%;width:40%;height:86%;bottom:0}
+.photo-slot{border:1px solid rgba(221,202,239,.28);background:linear-gradient(145deg,#292331,#101116);box-shadow:0 0 70px rgba(176,139,209,.10)}
+.photo-slot img{object-position:center 24%;filter:saturate(.82) contrast(1.04)}
+.photo-note{border:1px solid rgba(221,202,239,.22);color:#e8dff0}
+.hero-stamp{border-color:rgba(221,202,239,.6);color:#e5d9ee}
+.eyebrow,.section-index,.kicker{letter-spacing:.18em}
+.section{border-bottom-color:rgba(226,218,235,.12)}
+.section-title{letter-spacing:-.065em}
+.section-title em{color:#d2b7e8}
+.about-copy{background:linear-gradient(145deg,#191720,#111218);border-color:var(--line)}
+.about-photo{background:#17151d;border:1px solid var(--line);overflow:hidden}
+.about-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.8)}
+.about-photo:hover img{transform:scale(1.035)}
+.facts{background:rgba(255,255,255,.015)}
+.fact strong{color:#f0eaf5}
+.about-stats{background:rgba(255,255,255,.018)}
+.skills-note{color:#b9b1c1}
+.skill{border-color:rgba(226,218,235,.13)}
+.skill p{color:#f1edf4}
+.skill:hover{background:rgba(198,169,223,.07)}
+.project{
+  background:linear-gradient(145deg,#171820,#111218);
+  border-color:rgba(226,218,235,.14);border-radius:3px;
+}
+.project:hover{border-color:rgba(198,169,223,.48);box-shadow:0 22px 60px rgba(0,0,0,.34)}
+.project-visual{background:radial-gradient(ellipse at 50% 45%,#30283a,#15151c 72%);border-color:rgba(198,169,223,.18)}
+.project h3{color:#f5f0f7}
+.project p{color:#b7b2bf}
+.tag{color:#d9cfe2;border-color:rgba(226,218,235,.2);background:rgba(255,255,255,.018)}
+.arrow,.project-top{color:#d2b7e8}
+.split-band{background:linear-gradient(120deg,#111219,#17141c)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split-grid h2{color:#f3eef5}
+.split-grid p{color:#bcb6c4}
+.timeline-item h3{color:#f1eaf5}
+.timeline-item p{color:#b8b2bf}
+.journey-note{background:rgba(198,169,223,.035);border-color:rgba(198,169,223,.22)}
+.credential-grid{background:#111218}
+.credential{background:rgba(255,255,255,.012)}
+.credential:hover{background:#1b1922}
+.credential h3{color:#f1eaf5}
+.credential p{color:#b9b3c0}
+.contact{background:radial-gradient(ellipse at 15% 20%,rgba(113,82,139,.18),transparent 38%),#050609}
+.contact h2 em{color:#d2b7e8}
+.contact-card-icon{border-color:rgba(210,183,232,.35)}
+.contact-card:hover{background:rgba(210,183,232,.045)}
+.site-footer{background:#030406}
+.back-top:hover,.contact-email:hover{color:#e0c5f4}
+::selection{background:#d2b7e8;color:#08090c}
+.reveal{transform:translateY(26px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{transform:translateY(0)}
+@media(max-width:850px){
+  .hero-frame{min-height:790px}
+  .hero-photo{width:53%;height:44%;right:5%}
+}
+@media(max-width:560px){
+  .hero{padding-top:15px}
+  .hero-frame{min-height:735px}
+  .hero-photo{width:68%;height:39%;right:4%}
+  .section{padding:76px 0}
+  .project{border-radius:2px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none}}
+
 </style>
 </head>
 <body>
