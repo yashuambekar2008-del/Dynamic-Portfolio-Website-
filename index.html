@@ -56,6 +56,15 @@
 @media(prefers-reduced-motion:reduce){.contact-orbit,.contact-pulse{animation:none}}
 
 
+
+/* HERO ROLE ROTATOR */
+.hero-role{display:flex;align-items:center;gap:10px;margin:20px 0 0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b9b3c0;min-height:18px}
+.role-prefix{color:#8f8998;font-size:9px}.role-divider{color:#d2b7e8}.hero-role #role-rotator{color:#e0c5f4;font-weight:650;letter-spacing:.1em;transition:opacity .22s ease,transform .22s ease}
+.role-cursor{width:6px;height:13px;background:#d2b7e8;display:inline-block;animation:roleBlink 1s steps(2,start) infinite}
+@keyframes roleBlink{to{opacity:0}}
+@media(max-width:520px){.hero-role{font-size:8px;gap:7px;flex-wrap:wrap}.role-prefix{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.role-cursor{animation:none}.hero-role #role-rotator{transition:none}}
+
 /* NIGHT MODE — charcoal, ink and muted silver */
 .image-unavailable:after{content:"Portrait";font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#c6b2dc;border:1px solid rgba(198,178,220,.35);padding:12px 18px}.photo-slot{min-height:280px}
 :root{--paper:#090a0d;--paper2:#111319;--ink:#f1f0ed;--muted:#a3a3aa;--line:rgba(235,235,240,.16);--plum:#b8a6c9;--white:#15171d}
@@ -198,7 +207,8 @@ body{
 <header class="topbar"><div class="wrap nav"><a class="mark" href="#home">YA<span>.</span></a><nav class="navlinks" id="navlinks"><a href="#about">About</a><a href="#skills">Toolkit</a><a href="#work">Selected work</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav><button class="menu" id="menu" aria-label="Open navigation">☰</button></div></header>
 <main>
 <section class="hero wrap" id="home"><div class="hero-frame">
-<div class="hero-copy"><div class="kicker">Portfolio / 2026 — 27</div><h1>Yashita<br><em>Ambekar.</em></h1><p class="hero-intro">Electronics & Telecommunication engineering student at VIT Pune. Exploring the space between hardware, software and thoughtful ideas — then building things that make those connections real.</p><div class="hero-meta"><a href="#work">Explore selected work ↗</a><a href="#contact">Get in touch ↗</a></div></div>
+<div class="hero-copy"><div class="kicker">Portfolio / 2026 — 27</div><h1>Yashita<br><em>Ambekar.</em></h1>
+<div class="hero-role" aria-live="polite"><span class="role-prefix">CURRENTLY EXPLORING</span><span class="role-divider">/</span><span id="role-rotator">Software Development</span><span class="role-cursor" aria-hidden="true"></span></div><p class="hero-intro">Electronics & Telecommunication engineering student at VIT Pune. Exploring the space between hardware, software and thoughtful ideas — then building things that make those connections real.</p><div class="hero-meta"><a href="#work">Explore selected work ↗</a><a href="#contact">Get in touch ↗</a></div></div>
 <div class="hero-photo"><div class="photo-slot"><img src="hero.png" alt="Portrait of Yashita Ambekar" loading="eager" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')"><span class="photo-note">Portrait / Y.A.</span></div></div><div class="hero-stamp">CURIOUS<br>BY DESIGN<br>✳ PUNE, IN</div>
 </div><div class="marquee"><span>Electronics ✳ Code ✳ Embedded systems ✳ Ideas into prototypes ✳ Electronics ✳ Code ✳ Embedded systems ✳ Ideas into prototypes ✳</span></div></section>
 <section class="section wrap" id="about"><div class="section-head reveal"><div><div class="eyebrow">01 — The person behind the projects</div><h2 class="section-title">Not just circuits.<br><em>Curiosity, too.</em></h2></div><div class="section-index">ABOUT / 01</div></div>
@@ -224,5 +234,24 @@ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecti
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const progress=document.getElementById('progress');
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
+
+const roleRotator=document.getElementById('role-rotator');
+if(roleRotator){
+  const roles=['Software Development','Embedded Systems','IoT & Robotics','AI & Automation','Electronics Engineering'];
+  let roleIndex=0;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reducedMotion){
+    window.setInterval(()=>{
+      roleRotator.style.opacity='0';
+      roleRotator.style.transform='translateY(4px)';
+      window.setTimeout(()=>{
+        roleIndex=(roleIndex+1)%roles.length;
+        roleRotator.textContent=roles[roleIndex];
+        roleRotator.style.transform='translateY(0)';
+        roleRotator.style.opacity='1';
+      },220);
+    },2400);
+  }
+}
 </script>
 </body></html>
